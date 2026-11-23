@@ -15,6 +15,7 @@ skipbox=Rect(370,150,120,210)
 total_qs=0
 current_qs=0
 qs_time=10
+statement=lines.pop(0)
 def draw():
     screen.fill("light blue")
     screen.draw.filled_rect(marqueebox,"black")
@@ -27,6 +28,7 @@ def draw():
     screen.draw.textbox(f"WELCOME TO QUIZ MASTER. THIS IS QUESTION {current_qs} OF {total_qs}",marqueebox,color="white")
     screen.draw.textbox("SKIP",skipbox,color="white",angle=45)
     screen.draw.textbox(str(qs_time),timerbox,color="yellow")
+    screen.draw.textbox(str(statement),questionbox,colour="yellow")
 def update():
     marqueebox.x=marqueebox.x-2
     if marqueebox.right<=0:
@@ -40,5 +42,10 @@ def read_file():
     print(lines)
     total_qs=len(lines)
 
+# def next_ques():
+#     global statement
+#     statement=lines.pop(0)
+
 read_file()
+# next_ques()
 pgzrun.go()
