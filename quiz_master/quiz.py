@@ -54,7 +54,8 @@ def read_file():
     total_qs=len(lines)
 
 def next_ques():
-    global statement,current_qs,gameover
+    global statement,current_qs,gameover,qs_time
+    qs_time=10
     if current_qs<total_qs:
         statement=lines.pop(0).split("|")
         current_qs+=1
@@ -62,6 +63,7 @@ def next_ques():
         gameover=True
 
 def on_mouse_down(pos):
+    global score
     if skipbox.collidepoint(pos):
         next_ques()
 
@@ -71,6 +73,14 @@ def on_mouse_down(pos):
                 score+=1
             next_ques()
 
+def update_time():
+    global qs_time
+    if qs_time>0:
+        qs_time-=1
+    else:
+        next_ques()
 
+clock.schedule_interval(update_time,1)
+read_file()
 next_ques()
 pgzrun.go()
