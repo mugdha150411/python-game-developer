@@ -1,0 +1,30 @@
+l=[2,5,1,7,2,9,7]
+s=set(l)
+print(s)
+print(type(s))
+#adding an item
+s.add(4)
+print(s)
+#indexing
+#print(s[1])
+#remove
+s.remove(2)
+print(s)
+#s.remove(3)
+#print(s)
+s.discard(3)
+print(s)
+fruits={"orange","banana","apple","strawberry","lime"}
+citrus={"lime","lemon","orange","grapefruit"}
+#union
+print(fruits.union(citrus))
+print(fruits|citrus)
+#intersection
+print(fruits.intersection(citrus))
+print(fruits&citrus)
+#difference
+print(fruits-citrus)
+print(fruits.difference(citrus))
+#symmetric difference
+print(fruits.symmetric_difference(citrus))
+print(fruits^citrus)
