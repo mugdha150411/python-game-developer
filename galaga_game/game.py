@@ -40,7 +40,7 @@ def draw():
                 bug.draw()
     else:
         screen.draw.text(msg,center=(WIDTH/2,HEIGHT/2))
-    
+        screen.draw.text("press the R key to restart")
 
 def on_key_down(key):
     global gamestate
@@ -50,6 +50,9 @@ def on_key_down(key):
         bullet=Actor("bullet")
         bullet.pos=galaga.midtop
         bullets.append(bullet)
+    if gamestate=="end":
+        if key==keys.R:
+            gamestate="begin"
 
 def update():
     movedown=False
